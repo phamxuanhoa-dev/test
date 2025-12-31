@@ -1,0 +1,41 @@
+.suggestion-section {
+    width: 25%;
+    height: 100vh;
+}
+
+.suggestion-section .suggestion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.suggestion-section .profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.suggestion-section .profile .img img {
+    height: 50px;
+    width: 50px;
+    border-radius: 100%;
+}
+
+.suggestion-section .suggestion .follow {
+    color: blueviolet;
+}
+
+.suggestion-section .suggestion .profile p {
+    color: #bcbab7;
+}
+
+.suggestion-section .suggestion .see {
+    color: white;
+}
+
+.m {
+    margin-top: 40px;
+}

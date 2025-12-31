@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+main {
+    min-height: 100vh;
+}
+
+.grow-1 {
+    flex-grow: 1;
+}
+
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.gap-05 {
+    gap: 5px;
+}
+
+.w-300 {
+    max-width: 100%;
+}
+
+.gap-1 {
+    gap: 10px;
+}
+
+.logo {
+    width: 150px;
+    margin-bottom: 50px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.input {
+    background-color: rgb(250, 250, 250);
+    width: 100%;
+    padding: 10px;
+    outline: none;
+    border-radius: 8px;
+    color: rgb(115, 115, 115);
+    border: 1px solid rgb(190, 190, 190);
+}
+
+.btn {
+    background: #808dfb;
+    color: white;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 0;
+}
+
+.mt-1{
+    margin-top: 10px;
+}
+
+.mt-2 {
+    margin-top: 20px;
+}
+
+.mt-3 {
+    margin-top: 30px;
+}
+
+.mt-6 {
+    margin-top: 60px;
+}
+
+.border {
+    border-top: 1px solid rgb(190, 190, 190);
+}
+
+.gray {
+    color: rgb(115, 115, 115);
+}
+
+.font-sm {
+    font-size: 0.8rem;
+}
+
+.font-md {
+    font-size: 0.9rem;
+}
+
+.underline-none {
+    text-decoration: none;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.blue {
+    color: #0095f6;
+}
+
+.black {
+    color: black;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input {
+    padding-right: 60px;
+}
+
+.toggle-password {
+    display: none;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 1px solid #000000;
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: #0a0a0a;
+    font-weight: bold;
+    cursor: pointer;
+}

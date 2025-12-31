@@ -1,0 +1,52 @@
+.post .main-post {
+    height: 75vh;
+    width: 70%;
+    margin: auto;
+}
+
+.post .main-post .profile {
+    margin: 10px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.post .main-post .profile img {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    padding: 2px;
+    box-sizing: border-box;
+    display: inline-block;
+    background-image: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+}
+
+.post .main-post .img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.post .main-post .img img {
+    height: auto;
+    width: 100%;
+    border-radius: 10px;
+}
+
+.post .main-post .engagement {
+    margin: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.post .main-post .engagement .material-symbols-outlined {
+    font-size: 1.8rem;
+}
+
+.post .main-post .engagement .left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}

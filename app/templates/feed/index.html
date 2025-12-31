@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %} Micro Socials {% endblock %}
+
+{% block content %}
+<!-- post  section -->
+<div class="post">
+    {% include "components/story-list.html" %}
+    {% include "components/main-post.html" %}
+</div>
+<div class="suggestion-section">
+    {% include "components/suggestion.html" %}
+</div>
+{% endblock %}
