@@ -1,0 +1,272 @@
+<!-- Create Post Modal - Instagram Style -->
+<div class="create-post-modal" id="createPostModal">
+    <div class="create-post-container">
+        <!-- Header -->
+        <div class="create-post-header">
+            <h2>Tạo bài đăng mới</h2>
+            <button type="button" class="close-btn" onclick="closeCreatePostModal()">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="create-post-content">
+            <!-- Upload Area -->
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="imageInput" accept="image/*" hidden="" onchange="handleImageSelect(event)">
+
+                <div class="upload-placeholder" onclick="document.getElementById('imageInput').click()">
+                    <span class="material-symbols-outlined upload-icon">image</span>
+                    <p class="upload-text">Chọn ảnh để tải lên</p>
+                    <p class="upload-subtext">hoặc kéo ảnh vào đây</p>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="image-preview-container" id="previewContainer" style="display: none;">
+                    <img id="previewImage" class="image-preview" src="" alt="Preview">
+                    <button type="button" class="change-image-btn"
+                        onclick="document.getElementById('imageInput').click()">
+                        <span class="material-symbols-outlined">edit</span>
+                        Thay đổi ảnh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Caption Input -->
+            <div class="caption-section">
+                <textarea id="captionInput" class="caption-input" placeholder="Viết chú thích..." maxlength="2200"
+                    rows="6"></textarea>
+                <div class="char-count">
+                    <span id="charCount">0</span>/2200
+                </div>
+            </div>
+
+            <!-- Additional Options -->
+            <div class="post-options">
+                <div class="option-item">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <input type="text" class="location-input" id="locationInput" placeholder="Thêm vị trí">
+                </div>
+
+                <div class="option-item">
+                    <span class="material-symbols-outlined">people</span>
+                    <input type="text" class="tag-input" id="tagInput" placeholder="Gắn thẻ người khác">
+                </div>
+            </div>
+
+            <!-- Accessibility Options -->
+            <div class="accessibility-options">
+                <label class="accessibility-item">
+                    <input type="checkbox" id="disableComments">
+                    <span>Tắt bình luận</span>
+                </label>
+                <label class="accessibility-item">
+                    <input type="checkbox" id="hideLikes">
+                    <span>Ẩn số lượt thích</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="create-post-footer">
+            <button type="button" class="btn-cancel" onclick="closeCreatePostModal()">Hủy</button>
+            <button type="button" class="btn-post" onclick="submitPost()">Đăng bài</button>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Đang xử lý...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Script -->
+<script>
+    let selectedImageFile = null;
+
+    function openCreatePostModal() {
+        document.getElementById('createPostModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCreatePostModal() {
+        document.getElementById('createPostModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+        resetCreatePostForm();
+    }
+
+    function resetCreatePostForm() {
+        document.getElementById('imageInput').value = '';
+        document.getElementById('captionInput').value = '';
+        document.getElementById('locationInput').value = '';
+        document.getElementById('tagInput').value = '';
+        document.getElementById('disableComments').checked = false;
+        document.getElementById('hideLikes').checked = false;
+        document.getElementById('charCount').textContent = '0';
+        document.getElementById('previewContainer').style.display = 'none';
+        document.getElementById('uploadArea').style.display = 'block';
+        selectedImageFile = null;
+    }
+
+    function handleImageSelect(event) {
+        const file = event.target.files[0];
+        if (file) {
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Vui lòng chọn một ảnh hợp lệ');
+                return;
+            }
+
+            // Validate file size (max 10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('Kích thước ảnh không được vượt quá 10MB');
+                return;
+            }
+
+            selectedImageFile = file;
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('previewImage').src = e.target.result;
+                document.getElementById('previewContainer').style.display = 'flex';
+                document.getElementById('uploadArea').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Update character count
+    document.addEventListener('DOMContentLoaded', function () {
+        const captionInput = document.getElementById('captionInput');
+        if (captionInput) {
+            captionInput.addEventListener('input', function () {
+                document.getElementById('charCount').textContent = this.value.length;
+            });
+        }
+
+        // Drag and drop support
+        const uploadArea = document.getElementById('uploadArea');
+        if (uploadArea) {
+            uploadArea.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                this.classList.add('drag-over');
+            });
+
+            uploadArea.addEventListener('dragleave', function () {
+                this.classList.remove('drag-over');
+            });
+
+            uploadArea.addEventListener('drop', function (e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    document.getElementById('imageInput').files = files;
+                    handleImageSelect({ target: { files: files } });
+                }
+            });
+        }
+    });
+
+    function submitPost() {
+        console.log('=== submitPost START ===');
+
+        // Validation
+        if (!selectedImageFile) {
+            alert('Vui lòng chọn một ảnh');
+            return;
+        }
+
+        const caption = document.getElementById('captionInput').value;
+        console.log('Image:', selectedImageFile.name, 'Size:', selectedImageFile.size, 'Type:', selectedImageFile.type);
+
+        // Create FormData
+        const formData = new FormData();
+        formData.append('image', selectedImageFile);
+        formData.append('caption', caption);
+        formData.append('location', document.getElementById('locationInput').value || '');
+        formData.append('tags', document.getElementById('tagInput').value || '');
+        formData.append('disable_comments', document.getElementById('disableComments').checked);
+        formData.append('hide_likes', document.getElementById('hideLikes').checked);
+
+        console.log('FormData created');
+
+        // Show loading
+        const spinner = document.getElementById('loadingSpinner');
+        spinner.style.display = 'flex';
+        console.log('Spinner shown');
+
+        // Submit
+        console.log('Sending fetch to /post/create');
+        fetch('/post/create', {
+            method: 'POST',
+            body: formData,
+            credentials: 'same-origin'
+        })
+            .then(response => {
+                console.log('>>> Response:', response.status, response.statusText);
+                const contentType = response.headers.get('content-type');
+                console.log('>>> Content-Type:', contentType);
+
+                if (response.status === 401) {
+                    throw new Error('Please log in first');
+                }
+                if (response.status === 403) {
+                    throw new Error('Access denied');
+                }
+
+                if (!contentType || !contentType.includes('application/json')) {
+                    return response.text().then(text => {
+                        console.error('Non-JSON response:', text.substring(0, 300));
+                        throw new Error('Server error: ' + response.status);
+                    });
+                }
+
+                return response.json();
+            })
+            .then(data => {
+                console.log('>>> Data:', data);
+                spinner.style.display = 'none';
+
+                if (data && data.success === true) {
+                    console.log('✅ Success');
+                    if (typeof showFlashMessage === 'function') {
+                        showFlashMessage('Bài đăng được tạo thành công! 🎉', 'success');
+                    } else {
+                        alert('Bài đăng được tạo thành công!');
+                    }
+                    closeCreatePostModal();
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    console.error('❌ Error:', data);
+                    alert('Lỗi: ' + (data?.error || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('❌ Catch:', error);
+                spinner.style.display = 'none';
+                alert('Lỗi: ' + error.message);
+            });
+    }
+
+    // Close modal when clicking outside
+    document.addEventListener('click', function (event) {
+        const modal = document.getElementById('createPostModal');
+        if (event.target === modal) {
+            closeCreatePostModal();
+        }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            const modal = document.getElementById('createPostModal');
+            if (modal && modal.classList.contains('show')) {
+                closeCreatePostModal();
+            }
+        }
+    });
+</script>

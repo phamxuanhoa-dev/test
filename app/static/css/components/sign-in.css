@@ -37,11 +37,12 @@ main {
 }
 
 .w-300 {
-    max-width: 100%;
+    width: 280px;
+    margin: 0 auto;
 }
 
 .gap-1 {
-    gap: 10px;
+    gap: 8px;
 }
 
 .logo {
@@ -54,13 +55,23 @@ main {
 }
 
 .input {
-    background-color: rgb(250, 250, 250);
+    background-color: transparent;
     width: 100%;
-    padding: 10px;
+    padding: 12px 10px;
     outline: none;
     border-radius: 8px;
     color: rgb(115, 115, 115);
     border: 1px solid rgb(190, 190, 190);
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    border-color: rgb(150, 150, 150);
+}
+
+.input.error {
+    border-color: #e74c3c;
+    background-color: #fef5f5;
 }
 
 .btn {
@@ -70,9 +81,15 @@ main {
     padding: 10px;
     border-radius: 8px;
     border: 0;
+    cursor: pointer;
+    transition: background 0.2s;
 }
 
-.mt-1{
+.btn:hover {
+    background: #6d79d6;
+}
+
+.mt-1 {
     margin-top: 10px;
 }
 
@@ -142,4 +159,62 @@ main {
     color: #0a0a0a;
     font-weight: bold;
     cursor: pointer;
+}
+
+/* Error Message Styling */
+.error-message {
+    color: #e74c3c;
+    font-size: 0.75rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.error-message::before {
+    content: "⚠️";
+    font-size: 0.8rem;
+}
+
+.input-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Floating Label */
+.input-wrapper .input {
+    padding-top: 18px;
+    padding-bottom: 8px;
+}
+
+.floating-label {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    color: rgb(190, 190, 190);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    background: white;
+    padding: 0 2px;
+}
+
+.input:focus~.floating-label,
+.input.has-value~.floating-label {
+    top: -8px;
+    transform: translateY(0);
+    font-size: 0.75rem;
+    color: rgb(80, 80, 80);
+}
+
+.input.error~.floating-label {
+    color: #e74c3c;
+}
+}
+
+.input.error~.floating-label {
+    color: #e74c3c;
 }

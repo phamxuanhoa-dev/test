@@ -1,0 +1,199 @@
+/* Dark Mode Styles - Complete Override */
+body.dark-mode * {
+    background-color: transparent;
+    color: #e4e4e7;
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #e4e4e7;
+}
+
+body.dark-mode main {
+    background-color: #121212;
+}
+
+body.dark-mode .left-bar {
+    background-color: #1a1a1a;
+    border-right-color: #333;
+}
+
+body.dark-mode .micro-socials {
+    background-color: #121212;
+}
+
+body.dark-mode .post {
+    background-color: #121212;
+}
+
+body.dark-mode .suggestion-section {
+    background-color: #121212;
+}
+
+body.dark-mode a {
+    color: #0095f6;
+}
+
+body.dark-mode .nav-items,
+body.dark-mode .nav-items.active {
+    color: #e4e4e7;
+}
+
+body.dark-mode .nav-items.active {
+    color: #fff;
+}
+
+body.dark-mode .hover:hover {
+    background-color: #262626 !important;
+}
+
+body.dark-mode .material-symbols-outlined {
+    color: inherit;
+}
+
+/* Floating Label Dark Mode */
+body.dark-mode .floating-label {
+    color: #666;
+    background: #1a1a1a;
+}
+
+body.dark-mode .input:focus~.floating-label,
+body.dark-mode .input.has-value~.floating-label {
+    color: #999;
+    background: #1a1a1a;
+}
+
+body.dark-mode .input.error~.floating-label {
+    color: #e74c3c;
+}
+
+/* Card/Section backgrounds */
+body.dark-mode .card,
+body.dark-mode [class*="post"],
+body.dark-mode [class*="story"],
+body.dark-mode [class*="section"],
+body.dark-mode [class*="container"] {
+    background-color: transparent;
+    color: #e4e4e7;
+}
+
+/* Input dark mode */
+body.dark-mode input,
+body.dark-mode textarea {
+    background-color: transparent;
+    color: #e4e4e7;
+    border-color: #333;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus {
+    border-color: #0095f6;
+}
+
+body.dark-mode .input {
+    background-color: transparent;
+    color: #e4e4e7;
+    border-color: #333;
+}
+
+body.dark-mode .input::placeholder {
+    color: #666;
+}
+
+/* Menu dark mode */
+body.dark-mode .more-menu {
+    background-color: #1a1a1a;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .menu-item {
+    color: #e4e4e7;
+    background-color: transparent;
+    border-bottom-color: #333;
+}
+
+body.dark-mode .menu-item:hover {
+    background-color: #262626;
+}
+
+body.dark-mode .menu-diver {
+    background-color: #333;
+}
+
+/* Text and headings */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: #e4e4e7;
+    background-color: transparent;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+    color: #e4e4e7;
+    background-color: transparent;
+}
+
+/* Border colors */
+body.dark-mode .border {
+    border-top-color: #333;
+}
+
+/* Scrollbar */
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: #666;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* Flash messages */
+body.dark-mode .flash-message {
+    background-color: transparent;
+}
+
+body.dark-mode .flash-error {
+    background-color: #3a2020;
+    border-left-color: #e74c3c;
+}
+
+body.dark-mode .flash-success {
+    background-color: #203a20;
+    border-left-color: #22c55e;
+}
+
+body.dark-mode .flash-info {
+    background-color: #203a4a;
+    border-left-color: #3b82f6;
+}
+
+/* Modal dark mode */
+body.dark-mode .modal-content {
+    background-color: #1a1a1a;
+}
+
+body.dark-mode .modal-header {
+    border-bottom-color: #333;
+    background-color: #1a1a1a;
+}
+
+body.dark-mode .settings-item {
+    background-color: transparent;
+    border-bottom-color: #333;
+}
+
+body.dark-mode .settings-item:hover {
+    background-color: #262626;
+}
+
+/* Override specific white backgrounds */
+body.dark-mode [style*="background: white"],
+body.dark-mode [style*="background-color: white"] {
+    background-color: #1a1a1a !important;
+    color: #e4e4e7;
+}

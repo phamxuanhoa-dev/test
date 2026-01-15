@@ -7,6 +7,12 @@
 
     <!-- main css -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <!-- modal css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/modal.css') }}">
+    <!-- create post css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/create-post.css') }}">
+    <!-- dark mode css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dark-mode.css') }}">
 
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,9 +30,12 @@
 <body>
     <main class="micro-socials">
         {% include "components/navbar.html" %}
+        {% include "components/settings-modal.html" %}
+        {% include "components/create-post-modal.html" %}
         {% block content %}{% endblock %}
     </main>
     <script src="{{ url_for('static', filename='js/navbar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modal.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 

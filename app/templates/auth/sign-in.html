@@ -7,16 +7,41 @@
     <div class="flex justify-center items-center grow-1">
         <!-- login -->
         <div class="w-300">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }} mb-1">
+                <span>{{ message }}</span>
+                <button type="button" class="flash-close" onclick="this.parentElement.style.display='none';">×</button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
             <form action="" method="POST">
                 <div class="flex flex-column items-center gap-1">
-                    <img src="{{ url_for('static', filename='img/instagram-logo.png' )}}" alt="" class="logo">
-                    <input type="text" name="email-username" id="email-username" placeholder="Username, or email"
-                        class="input" required/>
-                    <div class="password-wrapper">
-                        <input type="password" name="password" placeholder="Password" class="input password-input" required>
-                        <button type="button" class="toggle-password">
-                            Show
-                        </button>
+                    <div class="input-wrapper">
+                        <input type="text" name="email-username" id="email-username"
+                            class="input {% if errors.get('email-username') %}error{% endif %}"
+                            value="{{ form_data.get('email-username', '') }}" required />
+                        <label for="email-username" class="floating-label">Username, or email</label>
+                        {% if errors.get('email-username') %}
+                        <span class="error-message">{{ errors['email-username'] }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="input-wrapper">
+                        <div class="password-wrapper">
+                            <input type="password" name="password" id="password"
+                                class="input password-input {% if errors.get('password') %}error{% endif %}" required>
+                            <label for="password" class="floating-label">Password</label>
+                            <button type="button" class="toggle-password">
+                                Show
+                            </button>
+                        </div>
+                        {% if errors.get('password') %}
+                        <span class="error-message">{{ errors['password'] }}</span>
+                        {% endif %}
                     </div>
                     <button type="submit" class="btn mt-1">Log in</button>
                 </div>

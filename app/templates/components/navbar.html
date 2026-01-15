@@ -1,7 +1,8 @@
 <nav class="left-bar">
     <div class="items">
         <div id="logo">
-            <a href="#"><img src="{{ url_for('static', filename='img/instagram-logo.png') }}" alt=""></a>
+            <a href="/" title="Go to home page"><img src="{{ url_for('static', filename='img/instagram-logo.png') }}"
+                    alt="Micro Socials Logo"></a>
         </div>
     </div>
 
@@ -11,56 +12,75 @@
                 home </span>Home
         </a>
 
-        <a href="" class="items hover underline-none nav-items {% if request.path == '/' %}active{% endif %}">
-            <span class="material-symbols-outlined background-none">
-                search </span>Search
+        <a href="#search" title="Search posts" class="items hover underline-none nav-items">
+            <span class="material-symbols-outlined background-none">search</span>Search
         </a>
 
-        <a href="" class="items hover underline-none nav-items {% if request.path == '/' %}active{% endif %}">
-            <span class="material-symbols-outlined background-none">
-                movie </span>Reels
+        <a href="#reels" title="View Reels" class="items hover underline-none nav-items">
+            <span class="material-symbols-outlined background-none">movie</span>Reels
         </a>
 
-
-        <a href="" class="items hover nav-items underline-none {% if request.path == '/' %}active{% endif %}">
-            <span class="material-symbols-outlined background-none">
-                send </span>Messages
+        <a href="#messages" title="View Messages" class="items hover nav-items underline-none">
+            <span class="material-symbols-outlined background-none">send</span>Messages
         </a>
 
-        <a href="" class="items hover underline-none nav-items {% if request.path == '/' %}active{% endif %}">
-            <span class="material-symbols-outlined background-none">
-                favorite </span>Notifications
+        <a href="#notifications" title="View Notifications" class="items hover underline-none nav-items">
+            <span class="material-symbols-outlined background-none">favorite</span>Notifications
         </a>
-        <a href="" class="items hover underline-none nav-items {% if request.path == '/' %}active{% endif %}">
+        {% if current_user.is_authenticated %}
+        <button onclick="openCreatePostModal()" class="items hover underline-none nav-items"
+            style="background: none; border: none; cursor: pointer; color: inherit;">
+            <span class="material-symbols-outlined background-none">
+                add_2</span>Create
+        </button>
+        {% else %}
+        <a href="{{ url_for('auth.login') }}" class="items hover underline-none nav-items">
             <span class="material-symbols-outlined background-none">
                 add_2</span>Create
         </a>
+        {% endif %}
 
         {% if current_user.is_authenticated %}
-        <a href="" class="items profile hover underline-none nav-items {% if request.path == '/' %}active{% endif %}">
-            <span class="material-symbols-outlined background-none">
-                account_circle </span>
+        <a href="#profile" title="View your profile" class="items profile hover underline-none nav-items">
+            <span class="material-symbols-outlined background-none">account_circle</span>
             {{ current_user.username}}
         </a>
         {% endif %}
     </div>
 
-    <div class="items more">
-        <button id="more-btn" class="more-trigger">
-            <span class="material-symbols-outlined">
-                menu </span>More
+    <!-- More Menu (positioned at bottom) -->
+    <div class="nav-more-wrapper">
+        <button id="more-btn" class="items hover underline-none nav-items more-trigger" title="More options"
+            aria-label="More options menu">
+            <span class="material-symbols-outlined background-none">menu</span>More
         </button>
 
         <div class="more-menu" id="more-menu">
             <div class="more-menu-inner">
-                <a class="menu-item hover">Settings</a>
-                <a class="menu-item hover">Saved</a>
-                <a class="menu-item hover">Switch appearance</a>
-                <a class="menu-item hover">Your activity</a>
-                <a class="menu-item hover">Report a problem</a>
+                <a href="#" class="menu-item hover" data-action="settings">
+                    <span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+                <a href="#" class="menu-item hover" data-action="saved">
+                    <span class="material-symbols-outlined">bookmark</span>
+                    Saved
+                </a>
+                <a href="#" class="menu-item hover" data-action="appearance">
+                    <span class="material-symbols-outlined">dark_mode</span>
+                    Switch appearance
+                </a>
+                <a href="#" class="menu-item hover" data-action="activity">
+                    <span class="material-symbols-outlined">history</span>
+                    Your activity
+                </a>
+                <a href="#" class="menu-item hover" data-action="report">
+                    <span class="material-symbols-outlined">flag</span>
+                    Report a problem
+                </a>
                 <div class="menu-diver"></div>
                 <form action="{{ url_for('auth.logout') }}" method="post">
                     <button type="submit" class="menu-item hover logout">
+                        <span class="material-symbols-outlined">logout</span>
                         Log out
                     </button>
                 </form>

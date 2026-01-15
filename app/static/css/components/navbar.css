@@ -32,10 +32,36 @@ a img {
 
 .left-bar .more {
     margin-top: auto;
+    padding-bottom: 20px;
+    position: relative;
+}
+
+.left-bar>div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-more-wrapper {
+    margin-top: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 .more-trigger {
     all: unset;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    padding: 12px;
+    font-size: 16px;
+    margin: 6px;
+    cursor: pointer;
+}
+
+.more-trigger:hover {
+    background: #f2f2f2;
+    border-radius: 10px;
 }
 
 .more-menu {
@@ -73,6 +99,13 @@ a img {
     font-size: 14px;
     cursor: pointer;
     border-radius: 10px;
+    gap: 12px;
+}
+
+.menu-item .material-symbols-outlined {
+    font-size: 20px;
+    display: flex;
+    align-items: center;
 }
 
 .hover {
@@ -92,6 +125,11 @@ a img {
 
 .more-menu form {
     width: 100%;
+}
+
+.menu-item.logout {
+    color: #e74c3c;
+    font-weight: 500;
 }
 
 .nav-items.active {

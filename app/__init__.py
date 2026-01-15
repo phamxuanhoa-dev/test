@@ -7,6 +7,7 @@ from .models import db, User, Post
 from .auth.routes import auth
 from .config import Config
 from .main import main
+from .post import post_bp
 
 def create_app():
     app = Flask(__name__)
@@ -29,5 +30,7 @@ def create_app():
     app.register_blueprint(auth, url_prefix="/auth")
     
     app.register_blueprint(main)
+    
+    app.register_blueprint(post_bp)
     
     return app

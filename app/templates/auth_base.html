@@ -6,12 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- main css -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/components/sign-in.css') }}">
+    <!-- flash message css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/flash-message.css') }}">
     <title>{% block title %}{% endblock %}</title>
 </head>
 
 <body>
     {% block content %}{% endblock %}
     <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/floating-label.js') }}"></script>
 </body>
 
 </html>

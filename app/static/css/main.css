@@ -2,15 +2,19 @@
 @import url('components/story-list.css');
 @import url('components/main-post.css');
 @import url('components/suggestion.css');
+@import url('components/post-item.css');
 
 * {
     padding: 0;
     margin: 0;
+}
+
+body {
     background-color: white;
     color: black;
 }
 
-.underline-none{
+.underline-none {
     text-decoration: none;
 }
 

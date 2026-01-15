@@ -6,9 +6,137 @@
 <!-- post  section -->
 <div class="post">
     {% include "components/story-list.html" %}
-    {% include "components/main-post.html" %}
+    <div id="posts-container"></div>
 </div>
 <div class="suggestion-section">
     {% include "components/suggestion.html" %}
 </div>
+
+<script>
+    // Load posts
+    document.addEventListener('DOMContentLoaded', function () {
+        loadPosts();
+    });
+
+    function loadPosts(page = 1) {
+        fetch(`/post/list?page=${page}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayPosts(data.posts);
+                }
+            })
+            .catch(error => console.error('Error loading posts:', error));
+    }
+
+    function displayPosts(posts) {
+        const container = document.getElementById('posts-container');
+
+        if (posts.length === 0) {
+            container.innerHTML = '<p style="text-align: center; padding: 40px; color: #999;">Chưa có bài đăng</p>';
+            return;
+        }
+
+        let html = '';
+        posts.forEach(post => {
+            const createdAt = new Date(post.created_at);
+            const timeAgo = getTimeAgo(createdAt);
+
+            html += `
+            <div class="post-item">
+                <div class="post-header">
+                    <div class="post-user-info">
+                        <span class="user-avatar">
+                            <span class="material-symbols-outlined">account_circle</span>
+                        </span>
+                        <div class="user-details">
+                            <p class="username">${post.username}</p>
+                            ${post.location ? `<p class="location">${post.location}</p>` : ''}
+                        </div>
+                    </div>
+                    ${post.is_owner ? `
+                        <button class="post-menu-btn" onclick="openPostMenu(${post.id})">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    ` : ''}
+                </div>
+
+                <img src="${post.image_url}" alt="Post" class="post-image">
+
+                <div class="post-actions">
+                    <button class="action-btn like-btn" onclick="toggleLike(${post.id}, this)">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </button>
+                    <button class="action-btn">
+                        <span class="material-symbols-outlined">mode_comment</span>
+                    </button>
+                    <button class="action-btn">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                    <button class="action-btn bookmark-btn" style="margin-left: auto;" onclick="toggleBookmark(${post.id}, this)">
+                        <span class="material-symbols-outlined">bookmark</span>
+                    </button>
+                </div>
+
+                <div class="post-stats">
+                    <p><strong id="likes-${post.id}">0</strong> lượt thích</p>
+                </div>
+
+                <div class="post-content">
+                    ${post.caption ? `<p><strong>${post.username}</strong> ${post.caption}</p>` : ''}
+                    <p class="post-time">${timeAgo}</p>
+                </div>
+            </div>
+        `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    function getTimeAgo(date) {
+        const seconds = Math.floor((new Date() - date) / 1000);
+
+        if (seconds < 60) return 'Vừa xong';
+        if (seconds < 3600) return Math.floor(seconds / 60) + ' phút trước';
+        if (seconds < 86400) return Math.floor(seconds / 3600) + ' giờ trước';
+        if (seconds < 2592000) return Math.floor(seconds / 86400) + ' ngày trước';
+
+        return date.toLocaleDateString('vi-VN');
+    }
+
+    function toggleLike(postId, button) {
+        button.classList.toggle('liked');
+        // TODO: Save to database
+    }
+
+    function toggleBookmark(postId, button) {
+        button.classList.toggle('bookmarked');
+        // TODO: Save to database
+    }
+
+    function openPostMenu(postId) {
+        if (confirm('Bạn có chắc muốn xóa bài đăng này?')) {
+            deletePost(postId);
+        }
+    }
+
+    function deletePost(postId) {
+        fetch(`/post/delete/${postId}`, {
+            method: 'DELETE'
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showFlashMessage(data.message, 'success');
+                    loadPosts();
+                } else {
+                    showFlashMessage(data.error, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showFlashMessage('Có lỗi xảy ra', 'error');
+            });
+    }
+</script>
 {% endblock %}
